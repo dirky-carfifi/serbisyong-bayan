@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay Community Portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="design.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2e7d32" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjMmU3ZDMyIiBkPSJNMTI1IDMwTDE4Ny4xNDYgODIuMTQ2TDE2Ny41IDExNy41TDEyNSA4NEw4Mi41IDExNy41TDYyLjg1NCA4Mi4xNDZMMTI1IDMwWiIvPjxwYXRoIGZpbGw9IiMyZTdkMzIiIGQ9Ik02Mi44NTQgMTY3Ljg1NEwxMjUgMTI1TDE4Ny4xNDYgMTY3Ljg1NEwxNjcuNSAxNjcuNUwxMjUgMTI1TDgyLjUgMTY3LjVMNjIuODU0IDE2Ny44NTRaIi8+PHBhdGggZmlsbD0iIzRjYWY1MCIgZD0iTTYyLjg1NCA4Mi4xNDZMNjIuODU0IDE2Ny44NTRMMTI1IDIyNUwxODcuMTQ2IDE2Ny44NTRWODIuMTQ2TDEyNSAzMEw2Mi44NTQgODIuMTQ2WiIvPjwvc3ZnPg=="
+            alt="Barangay Logo"
+          />
+          <div class="logo-text">
+            <h1>Barangay Marupok</h1>
+            <p>Community Portal</p>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li>
+              <a href="#" class="nav-link active" data-page="home">Home</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-page="announcements"
+                >Announcements</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-page="services">Services</a>
+            </li>
+            <li><a href="#" class="nav-link" data-page="admin">Admin</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Home Page -->
+      <section id="home" class="page active">
+        <h2 class="section-title">Welcome to Our Barangay Portal</h2>
+        <p style="margin-bottom: 25px; font-size: 1.1rem">
+          This portal provides information about upcoming events and allows you
+          to request barangay documents online.
+        </p>
+
+        <h3 style="color: var(--primary-dark); margin-bottom: 20px">
+          Upcoming Events
+        </h3>
+        <div class="announcements-grid">
+          <!-- Announcements will be loaded dynamically -->
+        </div>
+
+        <div style="text-align: center; margin: 40px 0">
+          <a href="#" class="btn" data-page="announcements"
+            >View All Announcements</a
+          >
+        </div>
+      </section>
+
+      <!-- Announcements Page -->
+      <section id="announcements" class="page">
+        <h2 class="section-title">Barangay Announcements</h2>
+        <div class="announcements-grid">
+          <!-- Announcements will be loaded dynamically -->
+        </div>
+      </section>
+
+      <!-- Services Page -->
+      <section id="services" class="page">
+        <h2 class="section-title">Barangay Services</h2>
+        <p style="margin-bottom: 25px">
+          Request barangay documents online. Select the service you need and
+          fill out the request form.
+        </p>
+
+        <div class="forms-grid">
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <h3 class="form-title">Barangay ID</h3>
+            <p class="form-description">
+              Request for a new or renewal of barangay identification card.
+            </p>
+            <button class="btn request-btn" data-form="Barangay ID">
+              Request Now
+            </button>
+          </div>
+
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-file-contract"></i>
+            </div>
+            <h3 class="form-title">Barangay Clearance</h3>
+            <p class="form-description">
+              Certificate of residency and good standing in the barangay.
+            </p>
+            <button class="btn request-btn" data-form="Barangay Clearance">
+              Request Now
+            </button>
+          </div>
+
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <h3 class="form-title">Certificate of Residency</h3>
+            <p class="form-description">
+              Proof of residency for various government transactions.
+            </p>
+            <button
+              class="btn request-btn"
+              data-form="Certificate of Residency"
+            >
+              Request Now
+            </button>
+          </div>
+
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3 class="form-title">Indigency Certificate</h3>
+            <p class="form-description">
+              For availing government assistance programs.
+            </p>
+            <button class="btn request-btn" data-form="Indigency Certificate">
+              Request Now
+            </button>
+          </div>
+
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-business-time"></i>
+            </div>
+            <h3 class="form-title">Business Permit</h3>
+            <p class="form-description">
+              Application for barangay business permit.
+            </p>
+            <button class="btn request-btn" data-form="Business Permit">
+              Request Now
+            </button>
+          </div>
+
+          <div class="form-card">
+            <div class="form-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3 class="form-title">Other Services</h3>
+            <p class="form-description">
+              Request for other barangay documents or services.
+            </p>
+            <button class="btn request-btn" data-form="Other Services">
+              Request Now
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Login -->
+      <section id="admin-login" class="page">
+        <div class="admin-dashboard" style="max-width: 500px; margin: 0 auto">
+          <h2 class="section-title">Admin Login</h2>
+          <div class="form-group">
+            <label for="admin-username" class="required">Username</label>
+            <input
+              type="text"
+              id="admin-username"
+              placeholder="Enter username"
+              required
+            />
+            <div class="error-message" id="username-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="admin-password" class="required">Password</label>
+            <input
+              type="password"
+              id="admin-password"
+              placeholder="Enter password"
+              required
+            />
+            <div class="error-message" id="password-error"></div>
+          </div>
+          <button class="btn" id="admin-login-btn">Login</button>
+          <p
+            id="login-message"
+            style="margin-top: 15px; color: var(--error)"
+          ></p>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="admin-dashboard" class="page admin-section">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h2 class="section-title">Admin Dashboard</h2>
+          <button class="btn btn-outline" id="logout-btn">Logout</button>
+        </div>
+
+        <div class="admin-dashboard">
+          <div class="admin-tabs">
+            <div class="admin-tab active" data-tab="requests">
+              Document Requests
+            </div>
+            <div class="admin-tab" data-tab="announcements">
+              Manage Announcements
+            </div>
+          </div>
+
+          <!-- Requests Tab -->
+          <div class="tab-content active" id="requests-tab">
+            <h3>Document Requests</h3>
+            <table class="requests-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Name</th>
+                  <th>Document</th>
+                  <th>Date Requested</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requests-body">
+                <!-- Requests will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Announcements Tab -->
+          <div class="tab-content" id="announcements-tab">
+            <h3>Add New Announcement</h3>
+            <div class="announcement-form">
+              <div class="form-group">
+                <label for="announcement-title" class="required">Title</label>
+                <input
+                  type="text"
+                  id="announcement-title"
+                  placeholder="Enter announcement title"
+                  required
+                />
+                <div class="error-message" id="title-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="announcement-date" class="required">Date</label>
+                <input type="date" id="announcement-date" required />
+                <div class="error-message" id="date-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="announcement-content" class="required"
+                  >Content</label
+                >
+                <textarea
+                  id="announcement-content"
+                  rows="5"
+                  placeholder="Enter announcement details"
+                  required
+                ></textarea>
+                <div class="error-message" id="content-error"></div>
+              </div>
+              <button class="btn" id="publish-announcement">
+                Publish Announcement
+              </button>
+            </div>
+
+            <h3 style="margin-top: 40px">Existing Announcements</h3>
+            <div class="announcements-grid" id="admin-announcements">
+              <!-- Existing announcements will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Form Request Modal -->
+    <div class="modal" id="request-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Request a Document</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+
+        <form id="document-request-form">
+          <!-- Hidden field to hold document type -->
+          <input type="hidden" id="request-type" value="Barangay Certificate" />
+
+          <div class="form-group">
+            <label for="full-name" class="required">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              placeholder="e.g. Juan Dela Cruz"
+              required
+            />
+            <div class="error-message" id="full-name-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="address" class="required">Complete Address</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="e.g. Sitio Pulo, Brgy. Halimbawa"
+              required
+            />
+            <div class="error-message" id="address-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact" class="required">Contact Number</label>
+            <input
+              type="tel"
+              id="contact"
+              placeholder="e.g. 09123456789"
+              required
+            />
+            <div class="error-message" id="contact-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address (optional)</label>
+            <input type="email" id="email" placeholder="e.g. juan@email.com" />
+            <div class="error-message" id="email-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="purpose" class="required">Purpose of Request</label>
+            <textarea
+              id="purpose"
+              rows="3"
+              placeholder="State your reason for requesting..."
+              required
+            ></textarea>
+            <div class="error-message" id="purpose-error"></div>
+          </div>
+
+          <div style="text-align: right; margin-top: 20px">
+            <button type="submit" class="btn">Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div class="modal" id="request-details-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="request-details-title">Request Details</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div id="request-details-content" style="padding: 20px 0">
+          <!-- Request details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Barangay Marupok</h3>
+            <p>Working together for a progressive and harmonious community.</p>
+          </div>
+
+          <div class="footer-section contact-info">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Barangay Marupok</p>
+            <p><i class="fas fa-phone"></i> (02) 1234-5678</p>
+            <p>
+              <i class="fas fa-envelope"></i> info@barangaysanlorenzo.gov.ph
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#" data-page="home">Home</a></li>
+              <li><a href="#" data-page="announcements">Announcements</a></li>
+              <li><a href="#" data-page="services">Services</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2025 Barangay Marupok. All rights reserved.</p>
+          <p>Created by krid</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="function.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .then(() => console.log("Service Worker Registered"));
+      }
+    </script>
+  </body>
+</html>
